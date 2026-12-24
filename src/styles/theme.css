@@ -1,0 +1,586 @@
+:root {
+  --bg-tavern: #120d09;
+  --bg-wood-dark: #1c140e;
+  --bg-wood-mid: #281c13;
+  --bg-wood-light: #362519;
+  --bg-parchment: #241b13;
+  --bg-parchment-light: #f2e4c9;
+  --border-bronze: #7c5c34;
+  --border-gold: #d4a64a;
+  --border-gold-bright: #f5d278;
+  --text-ivory: #f3e8d2;
+  --text-muted: #b8a384;
+  --text-dim: #8a775d;
+  --accent-gold: #e0b254;
+  --accent-crimson: #c23b3b;
+  --accent-emerald: #3da86d;
+  --accent-frost: #60a5fa;
+  --accent-fog: #94a3b8;
+  --accent-rain: #818cf8;
+  --shadow-deep: 0 12px 32px rgba(0, 0, 0, 0.65);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 78, 32, 0.24), transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 178, 0.015) 0px,
+      rgba(255, 224, 178, 0.015) 2px,
+      transparent 2px,
+      transparent 26px
+    ),
+    linear-gradient(180deg, #16100b 0%, #100b08 55%, #19110b 100%);
+  color: var(--text-ivory);
+  font-family:
+    'Noto Serif SC', 'Songti SC', 'PingFang SC', 'Microsoft YaHei', Georgia, serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+/* Ornamental Medieval Panels */
+.gwent-panel {
+  background:
+    linear-gradient(180deg, rgba(46, 33, 22, 0.94) 0%, rgba(24, 17, 12, 0.97) 100%);
+  border: 1px solid var(--border-bronze);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 210, 120, 0.16),
+    inset 0 0 24px rgba(0, 0, 0, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.5);
+  border-radius: 6px;
+}
+
+.gwent-panel-gold {
+  background:
+    linear-gradient(180deg, rgba(58, 42, 23, 0.95) 0%, rgba(28, 19, 12, 0.98) 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 210, 120, 0.35),
+    0 0 20px rgba(212, 166, 74, 0.15),
+    0 10px 28px rgba(0, 0, 0, 0.6);
+  border-radius: 6px;
+}
+
+/* Buttons */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--border-gold-bright);
+  background: linear-gradient(180deg, #b8842c 0%, #875b19 52%, #684410 100%);
+  color: #fff8e6;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 195, 0.45),
+    0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.14s ease, filter 0.14s ease;
+  font-family: inherit;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-bronze {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border-bronze);
+  background: linear-gradient(180deg, #3a2a1c 0%, #241910 100%);
+  color: var(--text-ivory);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-bronze:hover:not(:disabled) {
+  border-color: var(--border-gold);
+  background: linear-gradient(180deg, #4b3523 0%, #2e2015 100%);
+}
+
+.btn-bronze:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid #d95757;
+  background: linear-gradient(180deg, #8f2424 0%, #5c1414 100%);
+  color: #ffecec;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 4px;
+  border: 1px solid #5ee29b;
+  background: linear-gradient(180deg, #257a4b 0%, #165031 100%);
+  color: #ecfff4;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Top Navigation */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(18, 12, 8, 0.95);
+  border-bottom: 1px solid rgba(180, 134, 62, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--text-ivory);
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+}
+
+.brand-crest {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f5d278, #8a5b18);
+  border: 1px solid #ffebb3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1108;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(212, 166, 74, 0.4);
+}
+
+/* Gwent Card Styles */
+.gwent-card {
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  flex-shrink: 0;
+  background: #1c1510;
+  border: 1.5px solid #8a6c40;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.gwent-card.hero {
+  border: 2px solid #f5c85b;
+  box-shadow:
+    0 0 14px rgba(245, 200, 91, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.gwent-card.selected {
+  transform: translateY(-8px) scale(1.04);
+  border-color: #fff0a6;
+  box-shadow:
+    0 0 18px rgba(245, 210, 120, 0.7),
+    0 12px 24px rgba(0, 0, 0, 0.75);
+  z-index: 10;
+}
+
+.gwent-card.recommended {
+  box-shadow:
+    0 0 0 2px #4ade80,
+    0 0 14px rgba(74, 222, 128, 0.45);
+}
+
+.gwent-card.targetable {
+  animation: gwent-pulse 1.2s infinite ease-in-out;
+  border-color: #4ade80;
+}
+
+.gwent-card.size-xs {
+  width: 58px;
+  height: 82px;
+}
+
+.gwent-card.size-sm {
+  width: 72px;
+  height: 102px;
+}
+
+.gwent-card.size-md {
+  width: 96px;
+  height: 138px;
+}
+
+.gwent-card.size-lg {
+  width: 148px;
+  height: 212px;
+}
+
+.card-strength-orb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+  background: radial-gradient(circle at 35% 30%, #fffdf8, #d8cab0);
+  color: #1a130c;
+  border: 1.5px solid #4d3b22;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+
+.gwent-card.size-xs .card-strength-orb {
+  width: 20px;
+  height: 20px;
+  font-size: 0.68rem;
+  top: 3px;
+  left: 3px;
+}
+
+.card-strength-orb.hero-orb {
+  background: radial-gradient(circle at 35% 30%, #ffefad, #b97d18);
+  color: #1e1204;
+  border-color: #fff3bd;
+}
+
+.card-strength-orb.buffed {
+  color: #15803d;
+  border-color: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+.card-strength-orb.weakened {
+  color: #dc2626;
+  border-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+/* Battle Board Layout */
+.battle-arena {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 6px 8px 10px;
+  flex: 1;
+}
+
+.battle-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 88px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, rgba(28, 20, 13, 0.92), rgba(44, 31, 20, 0.86) 50%, rgba(28, 20, 13, 0.92));
+  border: 1px solid rgba(124, 92, 52, 0.55);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.battle-row.drop-ready {
+  border-color: #f5d278;
+  box-shadow: inset 0 0 18px rgba(245, 210, 120, 0.25);
+  cursor: pointer;
+}
+
+.battle-row.weather-frost {
+  box-shadow: inset 0 0 28px rgba(96, 165, 250, 0.45);
+  border-color: rgba(147, 197, 253, 0.75);
+}
+
+.battle-row.weather-frost::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(191, 219, 254, 0.2), transparent 45%),
+    linear-gradient(120deg, rgba(59, 130, 246, 0.16), transparent 60%, rgba(147, 197, 253, 0.2));
+}
+
+.battle-row.weather-fog {
+  box-shadow: inset 0 0 28px rgba(148, 163, 184, 0.48);
+  border-color: rgba(203, 213, 225, 0.7);
+}
+
+.battle-row.weather-fog::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.15), rgba(148, 163, 184, 0.24), rgba(226, 232, 240, 0.12));
+}
+
+.battle-row.weather-rain {
+  box-shadow: inset 0 0 28px rgba(129, 140, 248, 0.45);
+  border-color: rgba(165, 180, 252, 0.75);
+}
+
+.battle-row.weather-rain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -75deg,
+    rgba(165, 180, 252, 0.15) 0px,
+    rgba(165, 180, 252, 0.15) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+.row-score-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3b2a19, #1b120b);
+  border: 1.5px solid var(--border-gold);
+  color: var(--border-gold-bright);
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.row-cards-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  padding: 2px 0;
+  z-index: 2;
+}
+
+.row-cards-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.row-cards-strip.compact > * {
+  margin-right: -14px;
+}
+
+.row-cards-strip.compact > *:last-child {
+  margin-right: 0;
+}
+
+.hand-tray {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 8px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-bronze) transparent;
+}
+
+/* Gems */
+.gem-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid #f5d278;
+}
+
+.gem-dot.alive {
+  background: radial-gradient(circle at 35% 30%, #ff7a7a, #b91c1c 65%, #5c0a0a);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+.gem-dot.lost {
+  background: #271e17;
+  border-color: #5c4b3a;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(8, 5, 3, 0.82);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  padding-top: calc(14px + var(--safe-top));
+  padding-bottom: calc(14px + var(--safe-bottom));
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+/* Grids */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .battle-row {
+    min-height: 98px;
+    padding: 6px 12px;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 14px;
+  }
+}
+
+/* Landscape mobile immersive battle layout */
+@media (orientation: landscape) and (max-height: 540px) {
+  .top-nav {
+    padding: 4px 10px;
+  }
+  .battle-row {
+    min-height: 68px;
+    padding: 3px 6px;
+  }
+  .gwent-card.size-xs {
+    width: 48px;
+    height: 66px;
+  }
+  .gwent-card.size-sm {
+    width: 56px;
+    height: 78px;
+  }
+  .hand-tray {
+    padding: 6px 6px 4px;
+  }
+}
+
+@keyframes gwent-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.55), 0 0 12px rgba(74, 222, 128, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.95), 0 0 20px rgba(74, 222, 128, 0.65);
+  }
+}
+
+/* Reduced Motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
